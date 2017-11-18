@@ -1,1 +1,0 @@
-AudioMoth is a low-cost, full-spectrum acoustic logger, based on the Silicon Labs Gecko processor range. Just like its namesake, AudioMoth can listen for sound from audible frequencies, well into ultrasonic frequencies. It is capable of recording uncompressed audio to micro SD card from 8,000 samples per seconds to 384,000 samples per second.
