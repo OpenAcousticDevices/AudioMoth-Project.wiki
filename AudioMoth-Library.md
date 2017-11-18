@@ -5,16 +5,19 @@ The AudioMoth library is defined in `audioMoth.h`. The library defines a number 
 AudioMoth incorporates a 256KB external SRAM chip, connected to the Wonder Gecko micro-controller through its External Bus Interface (EBI). This external memory is mapped to a specific location in the Wonder Gecko address space and can accessed directly from within the application C code.
 
     #define AM_EXTERNAL_SRAM_START_ADDRESS         0x80000000
+
     #define AM_EXTERNAL_SRAM_SIZE_IN_BYTES         (256 * 1024)
 
 The back-up domain of the Wonder Gecko supports 512 bytes of SRAM which are persistent across power-down. The AudioMoth reserves 32 of these for internal use, and the rest are free for applications to use. 
 
     #define AM_BACKUP_DOMAIN_START_ADDRESS         0x40081120
+
     #define AM_BACKUP_DOMAIN_SIZE_IN_BYTES         480
 
 Each AudioMoth has a unique ID which is mapped to an 8-byte memory location and can be used by applications to uniquely identify devices.
 
     #define AM_UNIQUE_ID_START_ADDRESS             0xFE081F0
+
     #define AM_UNIQUE_ID_SIZE_IN_BYTES             8
 
 ### Enumerations
