@@ -1,8 +1,12 @@
 AudioMoth applications are written by editing the `main.c` file. The example included in the repository represents a minimal application that handles default USB messages (allowing interaction with the simple Time Setter configuration tool.
 
+The application starts by importing the standard Boolean header and the AudioMoth library header.
+
     #include <stdbool.h>
 
     #include "audioMoth.h"
+
+It then provide all the mandatory empty interrupt handlers.
 
     /* Required interrupt handles */
 
@@ -11,6 +15,8 @@ AudioMoth applications are written by editing the `main.c` file. The example inc
     void AudioMoth_handleDirectMemoryAccessInterrupt(bool primaryChannel, int16_t **nextBuffer) { };
     void AudioMoth_usbApplicationPacketRequested(uint32_t messageType, uint8_t *transmitBuffer, uint32_t size) { };
     void AudioMoth_usbApplicationPacketReceived(uint32_t messageType, uint8_t *receiveBuffer, uint8_t *transmitBuffer, uint32_t size) { };
+
+The `main` function then starts by initialing the AudioMoth device and checking the switch position.
 
     /* Main function */
 
@@ -23,6 +29,9 @@ AudioMoth applications are written by editing the `main.c` file. The example inc
         /* Check the switch position */
 
         AM_switchPosition_t switchPosition = AudioMoth_getSwitchPosition();
+
+
+If the switch is in the 'USB' position, the code calls `AudioMoth_handleUSB` to handle all communication with the host computer. The AudioMoth library will automatically handle request time, 
 
         if (switchPosition == AM_SWITCH_USB) {
 
@@ -47,4 +56,3 @@ AudioMoth applications are written by editing the `main.c` file. The example inc
         AudioMoth_powerDownAndWake(1, true);
 
     }
-
