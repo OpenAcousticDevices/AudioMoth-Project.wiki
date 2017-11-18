@@ -1,3 +1,4 @@
+AudioMoth applications are written by editing the `main.c` file. The example included in the repository represents a minimal application that handles default USB messages (allowing interaction with the simple Time Setter configuration tool.
 
     #include <stdbool.h>
 
@@ -45,4 +46,5 @@
 
         AudioMoth_powerDownAndWake(1, true);
 
-      }
+    }
+
