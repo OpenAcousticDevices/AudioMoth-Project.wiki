@@ -31,7 +31,7 @@ The `main` function then starts by initialing the AudioMoth device and checking 
         AM_switchPosition_t switchPosition = AudioMoth_getSwitchPosition();
 
 
-If the switch is in the 'USB' position, the code calls `AudioMoth_handleUSB` to handle all communication with the host computer. The AudioMoth library will automatically handle request time, 
+If the switch is in the 'USB' position, the code calls `AudioMoth_handleUSB` to handle all communication with the host computer. The AudioMoth library automatically handles request to set the time, read the time, read the battery state, and read the unique ID of the device. If the AudioMoth device is not connected to a USB host will enter a low power state until it is woken by the switch position changing or by the USB being connected.
 
         if (switchPosition == AM_SWITCH_USB) {
 
