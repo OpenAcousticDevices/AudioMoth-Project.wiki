@@ -1,4 +1,4 @@
-The AudioMoth library is defined in audioMoth.h and seeks to seperate low-level device control from the application code. The library defines a number of constants and enumerations, and a large number of function prototypes that allow complete control of the AudioMoth hardware.
+The AudioMoth library is defined in `audioMoth.h`. The library defines a number of constants and enumerations, and a large number of function prototypes that allow complete control of the AudioMoth hardware.
 
 ### Definitions
 
