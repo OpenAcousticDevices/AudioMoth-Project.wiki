@@ -123,7 +123,7 @@ adfda dasd
 
 ### USB
 
-The `AudioMoth_handleUSB` functions handles all communication with the host computer. The AudioMoth library automatically handles request to set the time, read the time, read the battery state, and read the unique ID of the device. If the AudioMoth device is not connected to a USB host, it will enter a low power state until it is reconnected USB being connected. The function will return immediately if the switch is not in the 'USB' and will block until the switch moved away from 'USB'
+The `AudioMoth_handleUSB` functions handles all communication with the host computer. The AudioMoth library automatically handles request to set the time, read the time, read the battery state, and read the unique ID of the device. If the AudioMoth device is not connected to a USB host, it will enter a low-power state until it is reconnected. The function will return immediately if the switch is not in the 'USB' and will block until the switch moved away from 'USB'
 
     void AudioMoth_handleUSB(void);
 
