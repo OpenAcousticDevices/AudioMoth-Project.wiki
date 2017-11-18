@@ -64,13 +64,17 @@ To reduce energy consumption, it is common for AudioMoth applications to use the
 AudioMoth can use a range of different clock sources. The most accurate is the external 48MHz crystal that can be enabled, selected or disabled, using the functions below. This is enabled and selected automatically by the `AudioMoth_initialise` function.
 
     void AudioMoth_enableHFXO(void);
+
     void AudioMoth_selectHFXO(void);
+
     void AudioMoth_disableHFXO(void);
 
 AudioMoth also supports an internal RC oscillator which can be operated in six different frequency bands. These are enabled, selected and disabled, using the functions below. Note that when changing clock source, it is necessary to select the new clock source, before disabling the existing one.
 
     void AudioMoth_enableHFRCO(AM_clockFrequency_t frequency);
+
     void AudioMoth_selectHFRCO(void);
+
     void AudioMoth_disableHFRCO(void);
 
 The internal RC oscillator can be tuned over a small range (typically +/- 5%) and can be calibrated against the  external 48MHz crystal. The can be performed automatically using the function below. 
