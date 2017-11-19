@@ -20,7 +20,7 @@ The application should ensure that the sample rate requested in the `AudioMoth_s
 
 The default AudioMoth application uses the following settings:
 
-    Clock Divider = 4,
+    Clock Divider = 4
     Acquisition Cycles = 16
     Oversample Rate = 1
 
