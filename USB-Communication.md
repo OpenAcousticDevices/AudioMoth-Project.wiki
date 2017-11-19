@@ -83,7 +83,7 @@ The USB host may request an application specific packet from the AudioMoth devic
 
 ### Set Application Packet
 
-The USB host may set an application specific packet from the AudioMoth device. The AudioMoth library handles the echoing of the message type and calls `AudioMoth_usbApplicationPacketReceived` to allow the application to handle the custom payload. The application can choose to echo back the custom payload or provide any other response that the particular application requires.
+The USB host may send an application specific packet to. The AudioMoth library handles the echoing of the message type and calls `AudioMoth_usbApplicationPacketReceived` to allow the application to handle the custom payload. The application can choose to echo back the custom payload or provide any other response that the particular application requires.
 
               +---+-------------------------------+
     Sent      | 6 |         Custom Payload        |
