@@ -2,7 +2,7 @@ Communication between the AudioMoth device and a host computer uses a vendor-spe
 
 ### Heartbeat
 
-Sending a packet with the first byte set allows the USB communication with the AudioMoth device to tested. 
+Sending a packet with the first byte set to zero allows the USB communication with the AudioMoth device to tested. 
 
               +---+
     Sent      | 0 |
