@@ -1,4 +1,4 @@
-AudioMoth applications are written by editing the `main.c` file. The example included in the repository represents a minimal application that handles default USB messages (allowing interaction with the simple Time Setter configuration tool.
+AudioMoth applications are written by editing the `main.c` file. The example included in the repository represents a minimal application that handles default USB messages allowing interaction with the simple Time Setter configuration tool.
 
 The application starts by importing the standard Boolean header and the AudioMoth library header.
 
@@ -30,7 +30,7 @@ The `main` function then starts by initialing the AudioMoth device and checking 
 
         AM_switchPosition_t switchPosition = AudioMoth_getSwitchPosition();
 
-If the switch is in the 'USB' position, the code calls `AudioMoth_handleUSB` to handle all communication with the host computer. The AudioMoth library automatically handles request to set the time, read the time, read the battery state, and read the unique ID of the device. If the AudioMoth device is not connected to a USB host will enter a low power state until it is woken by the switch position changing or by the USB being connected.
+If the switch is in the 'USB' position, the code calls `AudioMoth_handleUSB` to handle all communication with the host computer. The AudioMoth library automatically handles request to set the time, read the time, read the battery state, and read the unique ID of the device. If the AudioMoth device is not connected to a USB host it will enter a low power state until it is connected. The `AudioMoth_handleUSB` function call blocks until the switch position is changed.
 
         if (switchPosition == AM_SWITCH_USB) {
 
