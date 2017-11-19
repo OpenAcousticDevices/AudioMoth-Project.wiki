@@ -191,6 +191,8 @@ More useful is the ability to power down and automatically wake up after a numbe
 
 ### LED Control
 
+The red and green LED can be controlled using the functions below.
+
     void AudioMoth_setRedLED(bool state);
 
     void AudioMoth_setBothLED(bool state);
@@ -199,15 +201,31 @@ More useful is the ability to power down and automatically wake up after a numbe
 
 ### File System
 
+AudioMoth supports writing of any file type to the microSD card. The file system in enabled and disabled (including powering up and powering down the microSD card) with the two functions below.
+
     bool AudioMoth_enableFileSystem();
+
     void AudioMoth_disableFileSystem();
 
+The library allows a new file to be opened (over-writing an existing file) and an existing file to be appended.
+
     bool AudioMoth_openFile(char *filename);
+
     bool AudioMoth_appendFile(char *filename);
 
+It is also possible to move to any point within the file.
+
     bool AudioMoth_seekInFile(uint32_t position);
+
+Files are written to using the function below.
+
     bool AudioMoth_writeToFile(void *bytes, uint16_t bytesToWrite);
 
-    bool AudioMoth_renameFile(char *originalFilename, char *newFilename);
+If the file is not immediately closed, subsequent writes are buffered to ensure that the microSD card is written to in blocks of 512 bytes. Updating files with multiple small changes (closing the file each time) is inefficient as the microSD card can typically only update 512 byte pages and thus must repeatedly read and write to the same page.    
 
     bool AudioMoth_closeFile();
+
+Existing closed files can also be renamed.
+
+   bool AudioMoth_renameFile(char *originalFilename, char *newFilename);
+
