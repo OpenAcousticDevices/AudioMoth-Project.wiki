@@ -99,25 +99,25 @@ The external SRAM may not be necessary in all applications and is disabled and p
 
 ### Microphone samples
 
-dads
+The microphone of the AudioMoth is powered up and enabled using the function below. This function requires the gain (0 - 4) to be specified, the divider that is applied to the main clock to generate the ADC clock, the number of acquisition cycles over which the ADC collects data, and the hardware oversampling rate. 
 
     void AudioMoth_enableMicrophone(uint32_t gain, uint32_t clockDivider, uint32_t acquisitionCycles, uint32_t oversampleRate);
 
-dads ds fads
+The latter three argument, along with the main clock frequency, determines the maximum possible sampling rate of the device - `sampleRate = (2 + (acquisitionCycles + 12) * overSampleRate) / (frequency / clockDivider)`. A utility function calculates this within applications.
+
+    uint32_t AudioMoth_calculateSampleRate(uint32_t frequency, uint32_t clockDivider, uint32_t acquisitionCycles, uint32_t oversampleRate);
+
+The transfer of microphone samples can then be configured to use either direct interrupts on the completion of each ADC conversion, or using direct memory transfer to transfer a number of samples into memory. The latter uses ping-pong buffering by default and is initialised with pointers to the primary and secondary buffers, and the number of samples in each transfer (maximum 1024).
 
     void AudioMoth_initialiseMicrophoneInterupts(void);
 
     void AudioMoth_initialiseDirectMemoryAccess(int16_t *primaryBuffer, int16_t *secondaryBuffer, uint16_t numberOfSamples);
 
-dsafdsa df sad
-
-    uint32_t AudioMoth_calculateSampleRate(uint32_t frequency, uint32_t clockDivider, uint32_t acquisitionCycles, uint32_t oversampleRate);
-
-dfa df ads
+The actual collection of microphone samples is started with the function below which uses a timer to generate samples at the specified sample rate. 
 
     void AudioMoth_startMicrophoneSamples(uint32_t sampleRate);
 
-adfda dasd
+Finally, the microphone can be disabled and powered down using the function below.
 
     void AudioMoth_disableMicrophone(void);
 
@@ -129,11 +129,15 @@ The `AudioMoth_handleUSB` functions handles all communication with the host comp
 
 ### Backup Domain
 
+AudioMoth provides an area of internal SRAM which is persistent across device power down. This can be accessed directly through the `AM_EXTERNAL_SRAM_START_ADDRESS` address, or through the two functions below.
+
     uint32_t AudioMoth_retreiveFromBackupDomain(uint32_t register);
 
     void AudioMoth_storeInBackupDomain(uint32_t register, uint32_t value);
 
 ### Time
+
+AudioMoth has a real time counter that can be set and read through the methods below. The real time counter continues to run when the device is in powered down. A flag indicates whether the time has been set since the last device reset. 
 
     uint32_t AudioMoth_getTime(void);
 
@@ -142,6 +146,8 @@ The `AudioMoth_handleUSB` functions handles all communication with the host comp
     void AudioMoth_setTime(uint32_t time);
 
 ### Watch Dog Timer
+
+AudioMoth automatically runs a watch dog timer to prevent software hanging. If the watch dog timer is not fed every 60 seconds it will reset the device. In normal operation, when collecting microphone samples or interacting with USB, the AudioMoth library automatically feeds the watch dog timer. If the user application performs a very long operation it may be necessary to temporarily disable the watch dog timer or to feed it manually.
 
     void AudioMoth_startWatchdog(void);
 
@@ -153,21 +159,33 @@ The `AudioMoth_handleUSB` functions handles all communication with the host comp
 
 ### Battery State Monitoring
 
+The state of the AudioMoth battery can be accessed using the function below.
+
     AM_batteryState_t AudioMoth_getBatteryState();
 
 ### Switch Position Monitoring
+
+The current state of the AudioMoth switch can be accessed using the function below.
 
     AM_switchPosition_t AudioMoth_getSwitchPosition();
 
 ### Busy delay
 
+The function below performs a busy wait using a timer to give a precise time interval.
+
     void AudioMoth_delay(uint16_t milliseconds);
 
 ### Sleep and Power Down
 
+To ensure minimum power consumption it is common to sleep the AudioMoth device whilst waiting for microphone samples to be available. This is achieved through a single function.
+
     void AudioMoth_sleep();
 
+The device may also be powered down. This is permanent and requires the cycling of the power (removing and refitting batteries) to wake again.
+
     void AudioMoth_powerDown();
+
+More useful is the ability to power down and automatically wake up after a number of seconds. This function uses the real time counter and ensures that the power down energy consumption is in the order of 20 - 30 uA. The `synchronised` flag indicates whether the next wake-up should occur on the transition of the second counter, or if the device should be powered down for the full `seconds` seconds.
 
     void AudioMoth_powerDownAndWake(uint32_t seconds, bool synchronised);
 
