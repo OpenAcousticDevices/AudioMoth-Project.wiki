@@ -228,3 +228,4 @@ If the file is not immediately closed, subsequent writes are buffered to ensure 
 Existing closed files can also be renamed.
 
    bool AudioMoth_renameFile(char *originalFilename, char *newFilename);
+
