@@ -221,12 +221,10 @@ Files are written to using the function below.
 
     bool AudioMoth_writeToFile(void *bytes, uint16_t bytesToWrite);
 
-If the file is not immediately closed, subsequent writes are buffered to ensure that the microSD card is written to in blocks of 512 bytes. 
+If the file is not immediately closed, subsequent writes are buffered to ensure that the microSD card is written to in blocks of 512 bytes. Updating files with multiple small changes (closing the file each time) is inefficient as the microSD card can typically only update 512 byte pages and thus must repeatedly read and write to the same page.    
 
     bool AudioMoth_closeFile();
 
 Existing closed files can also be renamed.
 
-   bool AudioMoth_renameFile(char *originalFilename, char *newFilename);
-
-Updating files with multiple small changes (closing the file each time) is inefficient as the microSD card can typically only update 512 byte pages and thus must repeatedly read and write to the same page.    
+    bool AudioMoth_renameFile(char *originalFilename, char *newFilename);
