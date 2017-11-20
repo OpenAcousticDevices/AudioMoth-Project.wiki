@@ -40,7 +40,7 @@ Depending on how the microphone is configured the AudioMoth application may need
 
     extern void AudioMoth_handleMicrophoneInterrupt(int16_t sample);
 
-Alternatively AudioMoth can be configured to transfer microphone samples directly to memory under direct memory access (DMA). An interrupt is triggered each time either the primary or secondary buffer is filled. The default operation mode is a ping-pong buffer in which case the interrupt does not have to set `nextBuffer`. However, if other buffer configurations are required, `nextBuffer` should be set to start address of the next buffer to fill.
+Alternatively AudioMoth can be configured to transfer microphone samples directly to memory under direct memory access (DMA). An interrupt is triggered each time either the primary or secondary buffer is filled. The default operation mode is a ping-pong buffer, in which case the interrupt does not have to set `nextBuffer`. However, if other buffer configurations are required, `nextBuffer` should be set to the start address of the next buffer to fill.
 
     extern void AudioMoth_handleDirectMemoryAccessInterrupt(bool isPrimaryBuffer, int16_t **nextBuffer);
 
@@ -58,7 +58,7 @@ The first thing that AudioMoth applications should do is call `AudioMoth_initial
 
     void AudioMoth_initialise(void);
 
-To reduce energy consumption, it is common for AudioMoth applications to use the real time clock to enter a power-down state between activities. Applications can use 'AudioMoth_isInitialPowerUp' determine whether the device has just powered up from one of these power-down periods, or from an external reset (due to initially fitting batteries or a watchdog reset).
+To reduce energy consumption, it is common for AudioMoth applications to use the real time clock to enter a power-down state between activities. Applications can use 'AudioMoth_isInitialPowerUp' to determine whether the device has just powered up from one of these power-down periods, or from an external reset (due to initially fitting batteries or a watchdog reset).
 
     bool AudioMoth_isInitialPowerUp(void);
 
@@ -80,11 +80,11 @@ AudioMoth also supports an internal RC oscillator which can be operated in six d
 
     void AudioMoth_disableHFRCO(void);
 
-The internal RC oscillator can be tuned over a small range (typically +/- 5%) and can be calibrated against the  external 48MHz crystal. The can be performed automatically using the function below. 
+The internal RC oscillator can be tuned over a small range (typically +/- 5%) and can be calibrated against the external 48MHz crystal. This can be performed automatically using the function below. 
 
     void AudioMoth_calibrateHFRCO(uint32_t frequency);
 
-Calibration of the internal RC oscillator is most often required to achieve specific microphone sample rate. The frequency of any particular frequency band can be retrieved using the `AudioMoth_getClockFrequency` function.
+Calibration of the internal RC oscillator is most often required to achieve specific microphone sample rates. The frequency of any particular frequency band can be retrieved using the `AudioMoth_getClockFrequency` function.
 
     uint32_t AudioMoth_getClockFrequency(AM_clockFrequency_t frequency);
 
@@ -103,7 +103,7 @@ The microphone of the AudioMoth is powered up and enabled using the function bel
 
     void AudioMoth_enableMicrophone(uint32_t gain, uint32_t clockDivider, uint32_t acquisitionCycles, uint32_t oversampleRate);
 
-The latter three argument, along with the main clock frequency, determines the maximum possible sampling rate of the device - `sampleRate = (2 + (acquisitionCycles + 12) * overSampleRate) / (frequency / clockDivider)`. A utility function calculates this within applications.
+The latter three arguments, along with the main clock frequency, determines the maximum possible sampling rate of the device - `sampleRate = (2 + (acquisitionCycles + 12) * overSampleRate) / (frequency / clockDivider)`. A utility function calculates this within applications.
 
     uint32_t AudioMoth_calculateSampleRate(uint32_t frequency, uint32_t clockDivider, uint32_t acquisitionCycles, uint32_t oversampleRate);
 
@@ -123,7 +123,7 @@ Finally, the microphone can be disabled and powered down using the function belo
 
 ### USB
 
-The `AudioMoth_handleUSB` functions handles all communication with the host computer. The AudioMoth library automatically handles request to set the time, read the time, read the battery state, and read the unique ID of the device. If the AudioMoth device is not connected to a USB host, it will enter a low-power state until it is reconnected. The function will return immediately if the switch is not in the 'USB' and will block until the switch moved away from 'USB'
+The `AudioMoth_handleUSB` functions handles all communication with the host computer. The AudioMoth library automatically handles requests to set the time, read the time, read the battery state, and read the unique ID of the device. If the AudioMoth device is not connected to a USB host, it will enter a low-power state until it is reconnected. Function will return immediately if the switch is not in the 'USB' and will block until the switch moved away from 'USB'
 
     void AudioMoth_handleUSB(void);
 
@@ -137,7 +137,7 @@ AudioMoth provides an area of internal SRAM which is persistent across device po
 
 ### Time
 
-AudioMoth has a real time counter that can be set and read through the methods below. The real time counter continues to run when the device is in powered down. A flag indicates whether the time has been set since the last device reset. 
+AudioMoth has a real time counter that can be set and read through the methods below. The real-time counter continues to run when the device is in powered down. A flag indicates whether the time has been set since the last device reset. 
 
     uint32_t AudioMoth_getTime(void);
 
@@ -185,7 +185,7 @@ The device may also be powered down. This is permanent and requires the cycling 
 
     void AudioMoth_powerDown();
 
-More useful is the ability to power down and automatically wake up after a number of seconds. This function uses the real time counter and ensures that the power down energy consumption is in the order of 20 - 30 uA. The `synchronised` flag indicates whether the next wake-up should occur on the transition of the second counter, or if the device should be powered down for the full `seconds` seconds.
+More useful is the ability to power down and automatically wake up after a number of seconds. This function uses the real-time counter and ensures that the power down energy consumption is in the order of 20 - 30 uA. The `synchronised` flag indicates whether the next wake-up should occur on the transition of the second counter, or if the device should be powered down for the full `seconds` seconds.
 
     void AudioMoth_powerDownAndWake(uint32_t seconds, bool synchronised);
 
@@ -207,7 +207,7 @@ AudioMoth supports writing of any file type to the microSD card. The file system
 
     void AudioMoth_disableFileSystem();
 
-The library allows a new file to be opened (over-writing an existing file) and an existing file to be appended.
+The library allows a new file to be opened (overwriting an existing file) and an existing file to be appended.
 
     bool AudioMoth_openFile(char *filename);
 
