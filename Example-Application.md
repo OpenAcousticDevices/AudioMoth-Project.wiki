@@ -8,14 +8,39 @@ The application starts by importing the standard Boolean header and the AudioMot
 #include "audioMoth.h"
 ```
 
-It then provide all the mandatory empty interrupt handlers.
+It should include a firmware version and description.
 
 ```C
-/* Required interrupt handles */
+/* Firmware version and description */
+
+static uint8_t firmwareVersion[AM_FIRMWARE_VERSION_LENGTH] = {1, 0, 0};
+
+static uint8_t firmwareDescription[AM_FIRMWARE_DESCRIPTION_LENGTH] = "Example-Firmware";
+```
+
+It then provide all the mandatory empty interrupt and USB application packet handlers. It should populate the firmware USB message handlers.
+
+```C
+/* Required interrupt handlers */
 
 void AudioMoth_handleSwitchInterrupt(void) { };
 void AudioMoth_handleMicrophoneInterrupt(int16_t sample) { };
 void AudioMoth_handleDirectMemoryAccessInterrupt(bool primaryChannel, int16_t **nextBuffer) { };
+
+/* Required USB message handlers */
+
+void AudioMoth_usbFirmwareVersionRequested(uint8_t **firmwareVersionPtr) {
+
+    *firmwareVersionPtr = firmwareVersion;
+
+}
+
+void AudioMoth_usbFirmwareDescriptionRequested(uint8_t **firmwareDescriptionPtr) {
+
+    *firmwareDescriptionPtr = firmwareDescription;
+
+}
+
 void AudioMoth_usbApplicationPacketRequested(uint32_t messageType, uint8_t *transmitBuffer, uint32_t size) { };
 void AudioMoth_usbApplicationPacketReceived(uint32_t messageType, uint8_t *receiveBuffer, uint8_t *transmitBuffer, uint32_t size) { };
 ```
