@@ -6,6 +6,7 @@ All applications should maintain a firmware version (e.g. 1.0.0) and a firmware 
  
 ```C
 #define AM_FIRMWARE_VERSION_LENGTH             3
+
 #define AM_FIRMWARE_DESCRIPTION_LENGTH         32
 ```
 
