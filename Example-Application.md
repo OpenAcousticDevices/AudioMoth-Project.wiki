@@ -18,7 +18,7 @@ static uint8_t firmwareVersion[AM_FIRMWARE_VERSION_LENGTH] = {1, 0, 0};
 static uint8_t firmwareDescription[AM_FIRMWARE_DESCRIPTION_LENGTH] = "Example-Firmware";
 ```
 
-It then provide all the mandatory empty interrupt and USB application packet handlers. It should populate the firmware USB message handlers.
+It should then provide all the mandatory empty interrupt and USB application packet handlers, and it should populate the firmware USB message handlers.
 
 ```C
 /* Required interrupt handlers */
