@@ -23,9 +23,9 @@ It then provide all the mandatory empty interrupt and USB application packet han
 ```C
 /* Required interrupt handlers */
 
-void AudioMoth_handleSwitchInterrupt(void) { };
-void AudioMoth_handleMicrophoneInterrupt(int16_t sample) { };
-void AudioMoth_handleDirectMemoryAccessInterrupt(bool primaryChannel, int16_t **nextBuffer) { };
+void AudioMoth_handleSwitchInterrupt(void) { }
+void AudioMoth_handleMicrophoneInterrupt(int16_t sample) { }
+void AudioMoth_handleDirectMemoryAccessInterrupt(bool primaryChannel, int16_t **nextBuffer) { }
 
 /* Required USB message handlers */
 
@@ -41,8 +41,8 @@ void AudioMoth_usbFirmwareDescriptionRequested(uint8_t **firmwareDescriptionPtr)
 
 }
 
-void AudioMoth_usbApplicationPacketRequested(uint32_t messageType, uint8_t *transmitBuffer, uint32_t size) { };
-void AudioMoth_usbApplicationPacketReceived(uint32_t messageType, uint8_t *receiveBuffer, uint8_t *transmitBuffer, uint32_t size) { };
+void AudioMoth_usbApplicationPacketRequested(uint32_t messageType, uint8_t *transmitBuffer, uint32_t size) { }
+void AudioMoth_usbApplicationPacketReceived(uint32_t messageType, uint8_t *receiveBuffer, uint8_t *transmitBuffer, uint32_t size) { }
 ```
 
 The `main` function then starts by initialing the AudioMoth device and checking the switch position.
