@@ -2,6 +2,13 @@ The AudioMoth library is defined in `audioMoth.h`. The library defines a number 
 
 ### Definitions
 
+All applications should maintain a firmware version (e.g. 1.0.0) and a firmware description (e.g. AudioMoth-Firmware-Basic) which can be accessed through the desktop tools.
+ 
+```C
+#define AM_FIRMWARE_VERSION_LENGTH             3
+#define AM_FIRMWARE_DESCRIPTION_LENGTH         32
+```
+
 AudioMoth incorporates a 256KB external SRAM chip, connected to the Wonder Gecko micro-controller through its External Bus Interface (EBI). This external memory is mapped to a specific location in the Wonder Gecko address space and can accessed directly from within the application C code.
 
 ```C
