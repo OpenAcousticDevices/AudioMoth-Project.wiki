@@ -2,7 +2,7 @@ The AudioMoth library is defined in `audioMoth.h`. The library defines a number 
 
 ### Definitions
 
-All applications should maintain a firmware version (e.g. 1.0.0) and a firmware description (e.g. AudioMoth-Firmware-Basic) which can be accessed through the desktop tools.
+All applications should maintain a firmware version (e.g. 1.0.0) and a firmware description (e.g. AudioMoth-Firmware-Basic) which can be accessed through the desktop tools. The number of bytes used to store and transfer these are defined here.
  
 ```C
 #define AM_FIRMWARE_VERSION_LENGTH             3
