@@ -93,3 +93,27 @@ The USB host may send an application specific packet to. The AudioMoth library h
               +---+-------------------------------+
     Response  | 6 |     Optional Custom Payload   |
               +---+-------------------------------+
+
+### Get Firmware Version
+
+The USB host may request the current firmware version from the AudioMoth device. The response is a 3-byte number in 3 parts, using the [semantic versioning system](https://semver.org/) (e.g. 1.0.2). The AudioMoth library handles the request and calls `AudioMoth_usbFirmwareVersionRequested`, expecting a pointer to a 3-byte version number.
+
+              +---+
+    Sent      | 7 |
+              +---+
+
+              +---+------------------+
+    Response  | 7 |  Version number  |
+              +---+------------------+
+
+### Get Firmware Description
+
+The USB host may request a short description of the current firmware from the AudioMoth device. The response can be up to 32 bytes, terminating in a null character. The AudioMoth library handles the request and calls `AudioMoth_usbFirmwareDescriptionRequested`, expecting a string of up to 32 bytes in length containing a brief description of the firmware (e.g. "AudioMoth-Basic-Bat-Detector").
+
+              +---+
+    Sent      | 8 |
+              +---+
+
+              +---+------------------------+
+    Response  | 8 |  Firmware description  |
+              +---+------------------------+
