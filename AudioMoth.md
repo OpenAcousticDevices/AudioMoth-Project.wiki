@@ -8,7 +8,7 @@ To do so, follow the instructions below.
 
 2. From the 'Help' menu select 'Update Software' and then select 'Install by Product Group' from the window that appears.
 
-3. Select '32-bit Microcontrollers' to show a list of possible updates. Deselect all the entries in the "Recommended (based on selections in previous step)' section, deselect 'Show Latest Versions' next to the 'Other Options' title, and then select 'GNU ARM Toolchain (v4.9.2015.q)' and '32 bit MCU SKD - 5.2.2.0'.
+3. Select '32-bit Microcontrollers' to show a list of possible updates. Select all the entries in the "Recommended (based on selections in previous step)' section, deselect 'Show Latest Versions' next to the 'Other Options' title, and then select 'GNU ARM Toolchain (v4.9.2015.q)' and '32 bit MCU SKD - 5.2.2.0'.
 
 4. Once all the downloads have completed, open the 'File' menu, select 'Import...' and navigate to the 'AudioMoth-Project' folder that you have downloaded'.
 
