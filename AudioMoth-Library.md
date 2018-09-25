@@ -48,7 +48,7 @@ typedef enum {AM_BATTERY_LOW, AM_BATTERY_3V6, AM_BATTERY_3V7, AM_BATTERY_3V8, AM
 
 ### Timezone hander
 
-AudioMoth applications can provide a timezone to the ensure that the timestamps in the FAT file system are in the appropriate local time.
+AudioMoth applications can provide a time zone to the ensure that the timestamps in the FAT file system are in the appropriate local time.
 
 ```C
 extern void AudioMoth_timezoneRequested(int8_t *timezone);
