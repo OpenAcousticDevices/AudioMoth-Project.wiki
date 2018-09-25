@@ -22,7 +22,7 @@ It should then provide all the mandatory empty timezone, interrupt and USB appli
 
 ```C
 
-/* Required timezone handler */
+/* Required time zone handler */
 
 void AudioMoth_timezoneRequested(int8_t *timezone) { }
 
