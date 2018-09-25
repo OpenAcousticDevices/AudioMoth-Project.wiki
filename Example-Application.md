@@ -18,9 +18,14 @@ static uint8_t firmwareVersion[AM_FIRMWARE_VERSION_LENGTH] = {1, 0, 0};
 static uint8_t firmwareDescription[AM_FIRMWARE_DESCRIPTION_LENGTH] = "Example-Firmware";
 ```
 
-It should then provide all the mandatory empty interrupt and USB application packet handlers, and it should populate the firmware USB message handlers.
+It should then provide all the mandatory empty timezone, interrupt and USB application packet handlers, and it should populate the firmware USB message handlers.
 
 ```C
+
+/* Required timezone handler */
+
+void AudioMoth_timezoneRequested(int8_t *timezone) { }
+
 /* Required interrupt handlers */
 
 void AudioMoth_handleSwitchInterrupt(void) { }
