@@ -6,10 +6,14 @@ To do so, follow the instructions below.
 
 1. Download the appropriate version of Simplicity Studio 4 for your operating system (https://www.silabs.com/products/development-tools/software/simplicity-studio)  and follow the installation instructions.
 
-2. From the 'Help' menu select 'Update Software' and then select 'Install by Product Group' from the window that appears.
+2. Start Simplicity Studio, log in with the account you created in the step above, and select 'Update Software'.
 
-3. Select '32-bit Microcontrollers' to show a list of possible updates. Select all the entries in the "Recommended (based on selections in previous step)' section, deselect 'Show Latest Versions' next to the 'Other Options' title, and then select 'GNU ARM Toolchain (v4.9.2015.q)' and '32 bit MCU SDK - 5.2.2.0'.
+3. Select 'Install by Product Group' from the window that appears.
 
-4. Once all the downloads have completed, open the 'File' menu, select 'Import...' and navigate to the 'AudioMoth-Project' folder that you have downloaded'.
+4. Select '32-bit Microcontrollers' to show a list of possible updates and download all the suggested entries in the 'Recommended (based on selections in previous step)' list.
 
-5. The project should appear and compile correctly.  
+5. Repeat the step above but now deselect 'Show Latest Versions' next to the 'Other Options' title, and then select 'GNU ARM Toolchain (v4.9.2015.q)' and '32 bit MCU SDK - 5.2.2.0'.
+
+6. Once all the downloads have completed, open the 'File' menu in the 'Simplicity IDE', select 'Import...' and navigate to the 'AudioMoth-Project' folder that you have downloaded'.
+
+7. The project should appear and compile correctly.  
