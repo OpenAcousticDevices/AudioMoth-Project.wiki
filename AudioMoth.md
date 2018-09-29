@@ -22,4 +22,16 @@ Alternatively a new project can be created through the standard Simplicity Studi
 
 1. The project should include the appropriate source and header files from the Silicon Labs libraries:
 
+ ![](https://raw.githubusercontent.com/wiki/OpenAcousticDevices/AudioMoth-Project/screen1.png)
+
+2. The project should declare symbols to use the appropriate optimised maths library, processor, and FPU.
+
  ![](https://raw.githubusercontent.com/wiki/OpenAcousticDevices/AudioMoth-Project/screen2.png)
+
+3. The project should enable the hardware FPU using the default hard ABI.
+
+ ![](https://raw.githubusercontent.com/wiki/OpenAcousticDevices/AudioMoth-Project/screen3.png)
+
+4. To work correctly with the bootloader, the start address of the code should be set to 0x4000 with the overall flash size reduced appropriately to 0x3C000 bytes.
+
+ ![](https://raw.githubusercontent.com/wiki/OpenAcousticDevices/AudioMoth-Project/screen4.png)
