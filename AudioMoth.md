@@ -22,4 +22,4 @@ Alternatively a new project can be created through the standard Simplicity Studi
 
 1. The project should include the appropriate source and header files from the Silicon Labs libraries:
 
- ![](github.com/OpenAcousticDevices/AudioMoth-Project.wiki.screen1.png)
+ ![](github.com/OpenAcousticDevices/AudioMoth-Project/wiki/screen1.png)
