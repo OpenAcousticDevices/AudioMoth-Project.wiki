@@ -17,3 +17,9 @@ To do so, follow the instructions below.
 6. Once all the downloads have completed, open the 'File' menu in the 'Simplicity IDE', select 'Import...' and navigate to the 'AudioMoth-Project' folder that you have downloaded'.
 
 7. The project should appear and compile correctly.  
+
+Alternatively a new project can be created through the standard Simplicity Studio tools. There are a number of key settings that are required:
+
+1. The project should include the appropriate source and header files from the Silicon Labs libraries:
+
+ 
