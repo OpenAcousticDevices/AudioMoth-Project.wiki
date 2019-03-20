@@ -76,9 +76,13 @@ extern void AudioMoth_handleDirectMemoryAccessInterrupt(bool isPrimaryBuffer, in
 
 ### USB Message Handlers
 
-The AudioMoth library automatically handles a number of USB messages. These include setting the time, requesting the time, requesting the battery state, and requesting the unique ID of the device. Applications can define their own USB message formats in addition to these and must handle the following two requests.
+The AudioMoth library automatically handles a number of USB messages. These include setting the time, requesting the time, requesting the battery state, and requesting the unique ID of the device. Applications can define their own USB message formats in addition to these and must handle the following four requests.
 
 ```C
+extern void AudioMoth_usbFirmwareVersionRequested(uint8_t **firmwareVersionPtr);
+
+extern void AudioMoth_usbFirmwareDescriptionRequested(uint8_t **firmwareDescriptionPtr);
+
 extern void AudioMoth_usbApplicationPacketRequested(uint32_t messageType, uint8_t *transmitBuffer, uint32_t size);
 
 extern void AudioMoth_usbApplicationPacketReceived(uint32_t messageType, uint8_t *receiveBuffer, uint8_t *transmitBuffer, uint32_t size);
@@ -199,11 +203,11 @@ void AudioMoth_storeInBackupDomain(uint32_t register, uint32_t value);
 AudioMoth has a real time counter that can be set and read through the methods below. The real-time counter continues to run when the device is in powered down. A flag indicates whether the time has been set since the last device reset. 
 
 ```C
-uint32_t AudioMoth_getTime(void);
-
 bool AudioMoth_hasTimeBeenSet(void);
 
-void AudioMoth_setTime(uint32_t time);
+void AudioMoth_setTime(uint32_t time, uint16_t milliseconds);
+
+void AudioMoth_getTime(uint32_t *time, uint16_t *milliseconds);
 ```
 
 ### Watch Dog Timer
@@ -222,9 +226,17 @@ bool AudioMoth_hasWatchdogResetOccured(void);
 
 ### Battery State Monitoring
 
-The state of the AudioMoth battery can be accessed using the function below.
+The state of the AudioMoth battery can be accessed using the functions below.
 
 ```C
+void AudioMoth_enableBatteryMonitor(void);
+
+void AudioMoth_disableBatteryMonitor(void);
+
+void AudioMoth_setBatteryMonitorThreshold(AM_batteryState_t batteryState);
+
+bool AudioMoth_isBatteryMonitorAboveThreshold(void);
+
 AM_batteryState_t AudioMoth_getBatteryState();
 ```
 
@@ -316,4 +328,12 @@ Existing closed files can also be renamed.
 
 ```C
 bool AudioMoth_renameFile(char *originalFilename, char *newFilename);
+```
+
+### Debugging System
+
+If using AudioMoth connected to an external debugger, serial standard output can be enabled.
+
+```C
+void AudioMoth_setupSWOForPrint(void);
 ```
