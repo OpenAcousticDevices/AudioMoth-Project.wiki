@@ -24,7 +24,7 @@ It should then provide all the mandatory empty timezone, interrupt and USB appli
 
 /* Required time zone handler */
 
-void AudioMoth_timezoneRequested(int8_t *timezone) { }
+void AudioMoth_timezoneRequested(int8_t *timezoneHours, int8_t *timezoneMinutes) { }
 
 /* Required interrupt handlers */
 
