@@ -6,7 +6,6 @@ All applications should maintain a firmware version (e.g. 1.0.0) and a firmware 
  
 ```C
 #define AM_FIRMWARE_VERSION_LENGTH             3
-
 #define AM_FIRMWARE_DESCRIPTION_LENGTH         32
 ```
 
@@ -14,7 +13,6 @@ AudioMoth incorporates a 256KB external SRAM chip, connected to the Wonder Gecko
 
 ```C
 #define AM_EXTERNAL_SRAM_START_ADDRESS         0x80000000
-
 #define AM_EXTERNAL_SRAM_SIZE_IN_BYTES         (256 * 1024)
 ```
 
@@ -34,6 +32,16 @@ Each AudioMoth has a unique ID which is mapped to an 8-byte memory location and 
 #define AM_UNIQUE_ID_SIZE_IN_BYTES             8
 ```
 
+Two battery measurement enumerations are exposed to application. These constant enable the actual voltage in millivolts to be calculated from the enumeration.
+
+```C
+#define AM_BATTERY_STATE_OFFSET                3500
+
+#define AM_EXT_BAT_STATE_OFFSET                2400
+
+#define AM_BATTERY_STATE_INCREMENT             100
+```
+
 ### Enumerations
 
 The AudioMoth library defines a number of enumerations that are used by subsequent functions to query the state of the device and to set the clock source.
@@ -44,6 +52,11 @@ typedef enum {AM_SWITCH_CUSTOM, AM_SWITCH_DEFAULT, AM_SWITCH_USB, AM_SWITCH_NONE
 typedef enum {AM_HFRCO_1MHZ, AM_HFRCO_7MHZ, AM_HFRCO_11MHZ, AM_HFRCO_14MHZ, AM_HFRCO_21MHZ, AM_HFRCO_28MHZ, AM_HFXO} AM_clockFrequency_t;
 
 typedef enum {AM_BATTERY_LOW, AM_BATTERY_3V6, AM_BATTERY_3V7, AM_BATTERY_3V8, AM_BATTERY_3V9, AM_BATTERY_4V0, AM_BATTERY_4V1, AM_BATTERY_4V2, AM_BATTERY_4V3, AM_BATTERY_4V4, AM_BATTERY_4V5, AM_BATTERY_4V6, AM_BATTERY_4V7, AM_BATTERY_4V8, AM_BATTERY_4V9, AM_BATTERY_FULL } AM_batteryState_t;
+
+typedef enum {AM_EXT_BAT_LOW, AM_EXT_BAT_2V5, AM_EXT_BAT_2V6, AM_EXT_BAT_2V7, AM_EXT_BAT_2V8, AM_EXT_BAT_2V9, AM_EXT_BAT_3V0, AM_EXT_BAT_3V1, \
+              AM_EXT_BAT_3V2, AM_EXT_BAT_3V3, AM_EXT_BAT_3V4, AM_EXT_BAT_3V5, AM_EXT_BAT_3V6, AM_EXT_BAT_3V7, AM_EXT_BAT_3V8, AM_EXT_BAT_3V9, \
+              AM_EXT_BAT_4V0, AM_EXT_BAT_4V1, AM_EXT_BAT_4V2, AM_EXT_BAT_4V3, AM_EXT_BAT_4V4, AM_EXT_BAT_4V5, AM_EXT_BAT_4V6, AM_EXT_BAT_4V7, \
+              AM_EXT_BAT_4V8, AM_EXT_BAT_4V9, AM_EXT_BAT_FULL} AM_extendedBatteryState_t;
 ```
 
 ### Timezone hander
@@ -224,6 +237,20 @@ void AudioMoth_feedWatchdog(void);
 bool AudioMoth_hasWatchdogResetOccured(void);
 ```
 
+### Supply Voltage State Monitoring
+
+The supply voltage to the AudioMoth processor can be accessed using the functions below.
+
+```C
+void AudioMoth_enableSupplyMonitor(void);
+
+void AudioMoth_disableSupplyMonitor(void);
+
+void AudioMoth_setBatteryMonitorThreshold(uint32_t batteryVoltage, uint32_t supplyVoltage);
+
+bool AudioMoth_isSupplyAboveThreshold(void);
+```
+
 ### Battery State Monitoring
 
 The state of the AudioMoth battery can be accessed using the functions below.
@@ -237,7 +264,30 @@ void AudioMoth_setBatteryMonitorThreshold(AM_batteryState_t batteryState);
 
 bool AudioMoth_isBatteryMonitorAboveThreshold(void);
 
-AM_batteryState_t AudioMoth_getBatteryState();
+```
+
+### Supply and Battery Reporting
+
+The supply voltage and battery state can be reported using the functions below:
+
+```C
+uint32_t AudioMoth_getSupplyVoltage(void);
+
+AM_batteryState_t AudioMoth_getBatteryState(uint32_t supplyVoltage);
+
+AM_extendedBatteryState_t AudioMoth_getExtendedBatteryState(uint32_t supplyVoltage);
+```
+
+### Switch Position Monitoring
+
+The temperature of the AudioMoth processor can be accessed with the following functions:
+
+```C
+void AudioMoth_enableTemperature(void);
+
+void AudioMoth_disableTemperature(void);
+
+int32_t AudioMoth_getTemperature(void);
 ```
 
 ### Switch Position Monitoring
