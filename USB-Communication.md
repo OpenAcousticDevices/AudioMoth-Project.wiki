@@ -117,3 +117,31 @@ The USB host may request a short description of the current firmware from the Au
               +---+------------------------+
     Response  | 8 |  Firmware description  |
               +---+------------------------+
+
+### Query Bootloader
+
+The USB host may query is automatic switching to the bootloader is supported.
+
+              +---+
+    Sent      | 9 |
+              +---+
+
+              +---+---+
+    Response  | 9 | b |
+              +---+---+
+
+The response is a single byte with value between 0 or 1 if the option is supported.
+
+### Switch to Bootloader
+
+The USB host may request that the AudioMoth switch to bootloader mode.
+
+              +---+
+    Sent      | A |
+              +---+
+
+              +---+---+
+    Response  | A | b |
+              +---+---+
+
+The response is a single byte with value between 0 or 1 if the request is actioned.
