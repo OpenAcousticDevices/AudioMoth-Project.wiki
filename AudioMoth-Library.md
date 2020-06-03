@@ -268,7 +268,7 @@ bool AudioMoth_isBatteryMonitorAboveThreshold(void);
 
 ### Supply and Battery Reporting
 
-The supply voltage and battery state can be reported using the functions below:
+The supply voltage and battery state can be reported using the functions below.
 
 ```C
 uint32_t AudioMoth_getSupplyVoltage(void);
@@ -280,7 +280,7 @@ AM_extendedBatteryState_t AudioMoth_getExtendedBatteryState(uint32_t supplyVolta
 
 ### Switch Position Monitoring
 
-The temperature of the AudioMoth processor can be accessed with the following functions:
+The temperature of the AudioMoth processor can be accessed with the functions below.
 
 ```C
 void AudioMoth_enableTemperature(void);
@@ -348,10 +348,12 @@ bool AudioMoth_enableFileSystem();
 void AudioMoth_disableFileSystem();
 ```
 
-The library allows a new file to be opened (overwriting an existing file) and an existing file to be appended.
+The library allows a new file to be opened (overwriting an existing file or to read) and an existing file to be appended.
 
 ```C
 bool AudioMoth_openFile(char *filename);
+
+bool AudioMoth_openFileToRead(char *filename);
 
 bool AudioMoth_appendFile(char *filename);
 ```
@@ -366,6 +368,12 @@ Files are written to using the function below.
 
 ```C
 bool AudioMoth_writeToFile(void *bytes, uint16_t bytesToWrite);
+```
+
+File can be read using the function below.
+
+```C
+bool AudioMoth_readFile(char *buffer, uint32_t bufferSize);
 ```
 
 If the file is not immediately closed, subsequent writes are buffered to ensure that the microSD card is written to in blocks of 512 bytes. Updating files with multiple small changes (closing the file each time) is inefficient as the microSD card can typically only update 512 byte pages and thus must repeatedly read and write to the same page.    
