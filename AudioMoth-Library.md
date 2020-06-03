@@ -6,6 +6,7 @@ All applications should maintain a firmware version (e.g. 1.0.0) and a firmware 
  
 ```C
 #define AM_FIRMWARE_VERSION_LENGTH             3
+
 #define AM_FIRMWARE_DESCRIPTION_LENGTH         32
 ```
 
@@ -13,6 +14,7 @@ AudioMoth incorporates a 256KB external SRAM chip, connected to the Wonder Gecko
 
 ```C
 #define AM_EXTERNAL_SRAM_START_ADDRESS         0x80000000
+
 #define AM_EXTERNAL_SRAM_SIZE_IN_BYTES         (256 * 1024)
 ```
 
