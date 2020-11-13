@@ -280,7 +280,7 @@ AM_batteryState_t AudioMoth_getBatteryState(uint32_t supplyVoltage);
 AM_extendedBatteryState_t AudioMoth_getExtendedBatteryState(uint32_t supplyVoltage);
 ```
 
-### Switch Position Monitoring
+### Temperature Monitoring
 
 The temperature of the AudioMoth processor can be accessed with the functions below.
 
