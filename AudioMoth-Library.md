@@ -220,9 +220,9 @@ AudioMoth has a real time counter that can be set and read through the methods b
 ```C
 bool AudioMoth_hasTimeBeenSet(void);
 
-void AudioMoth_setTime(uint32_t time, uint16_t milliseconds);
+void AudioMoth_setTime(uint32_t time, uint32_t milliseconds);
 
-void AudioMoth_getTime(uint32_t *time, uint16_t *milliseconds);
+void AudioMoth_getTime(uint32_t *time, uint32_t *milliseconds);
 ```
 
 ### Watch Dog Timer
@@ -302,10 +302,10 @@ AM_switchPosition_t AudioMoth_getSwitchPosition();
 
 ### Busy delay
 
-The function below performs a busy wait using a timer to give a precise time interval.
+The function below uses a timer to give a precise time interval. The AudioMoth is in a low-power sleep mode while waiting for the required duration.
 
 ```C
-void AudioMoth_delay(uint16_t milliseconds);
+void AudioMoth_delay(uint32_t milliseconds);
 ```
 
 ### Sleep and Power Down
@@ -322,9 +322,11 @@ The device may also be powered down. This is permanent and requires the cycling 
 void AudioMoth_powerDown();
 ```
 
-More useful is the ability to power down and automatically wake up after a number of seconds. This function uses the real-time counter and ensures that the power down energy consumption is in the order of 20 - 30 uA. The `synchronised` flag indicates whether the next wake-up should occur on the transition of the second counter, or if the device should be powered down for the full `seconds` seconds.
+More useful is the ability to power down and automatically wake up after a number of seconds. This function uses the real-time counter and ensures that the power down energy consumption is in the order of 20 - 30 uA. There are two versions of this function: one that powers down for a set number of milliseconds, and another measures time in seconds and uses a `synchronised` flag to indicate whether the next wake-up should occur on the transition of the second counter, or if the device should be powered down for the full `seconds` seconds.
 
 ```C
+void AudioMoth_powerDownAndWakeMilliseconds(uint32_t millisecond);
+
 void AudioMoth_powerDownAndWake(uint32_t seconds, bool synchronised);
 ```
 
