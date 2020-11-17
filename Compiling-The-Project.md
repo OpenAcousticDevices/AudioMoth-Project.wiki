@@ -26,7 +26,7 @@ You can remove the resulting binary file and the object files that were created 
 > make clean
 ```
 
-The ```Makefile``` tracks dependencies appropriately and will only the recompile files which themselves been changed, or whose dependencies have changed, since the ```audiomoth.bin``` binary file was created.
+The ```Makefile``` tracks dependencies appropriately and will only the re-compile files which themselves been changed, or whose dependencies have changed, since the ```audiomoth.bin``` binary file was created.
 
 You can use the [AudioMoth Flash App](https://github.com/OpenAcousticDevices/AudioMoth-Flash-App) to write the firmware to an AudioMoth device.
 
