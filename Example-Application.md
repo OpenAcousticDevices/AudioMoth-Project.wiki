@@ -1,4 +1,4 @@
-AudioMoth applications are written by editing the `main.c` file. The example included in the repository represents a minimal application that handles default USB messages allowing interaction with the simple Time Setter configuration tool.
+AudioMoth applications are written by editing the `main.c` file. The example included in the repository represents a minimal application that handles default USB messages allowing interaction with the AudioMoth Time App tool.
 
 The application starts by importing the standard Boolean header and the AudioMoth library header.
 
