@@ -1,4 +1,4 @@
-The AudioMoth library and example firmware in this repository can be downloaded and compiled using either the Silicon Labs Simplicity Studio IDE or simple command line tools.
+The AudioMoth library and example application in this repository can be downloaded and compiled using either the Silicon Labs Simplicity Studio IDE or simple command line tools.
 
 ## Building From The Command Line
 
