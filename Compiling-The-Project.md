@@ -8,7 +8,7 @@ The full project in this repository can be downloaded and compiled using either 
 
 To use the Silicon Labs Simplicity Studio IDE follow the instructions below.
 
-1. Download the appropriate version of Simplicity Studio 4 for your operating system (https://www.silabs.com/products/development-tools/software/simplicity-studio)  and follow the installation instructions.
+1. Download the appropriate version of Simplicity Studio 4 or 5 for your operating system (https://www.silabs.com/products/development-tools/software/simplicity-studio) and follow the installation instructions. You can use either Simplicity Studio 4 or 5 to build this project, but the instructions and screenshots here are for Simplicity Studio 4.
 
 2. Start Simplicity Studio, log in with the account you created in the step above, and select 'Update Software'.
 
@@ -16,7 +16,7 @@ To use the Silicon Labs Simplicity Studio IDE follow the instructions below.
 
 4. Select '32-bit Microcontrollers' to show a list of possible updates and download all the suggested entries in the 'Recommended (based on selections in previous step)' list.
 
-5. Repeat the step above but now deselect 'Show Latest Versions' next to the 'Other Options' title, and then select 'GNU ARM Toolchain (v4.9.2015.q)' and '32 bit MCU SDK - 5.2.2.0'.
+5. The project requires a GNU ARM Toolchain but does not use the Gecko MCU SDK. In Simplicity Studio 4 we have previously used 'GNU ARM Toolchain (v4.9.2015.q)' to compile all AudioMoth firmware. If you repeat the step above but now deselect 'Show Latest Versions' next to the 'Other Options' title, you can then select and download 'GNU ARM Toolchain (v4.9.2015.q)'. In Simplicity Studio 5 we use 'GNU ARM Toolchain (v7.2.2017.q4)' which is currently the only option. Different versions of the toolchain will yield binary files of slightly different sizes but the underlying functionality of the firmware will not change.
 
 6. Once all the downloads have completed, open the 'File' menu in the 'Simplicity IDE', select 'Import...' and navigate to the 'AudioMoth-Project' folder that you have downloaded'.
 
