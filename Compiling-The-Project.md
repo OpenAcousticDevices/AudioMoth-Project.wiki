@@ -4,6 +4,8 @@ The full project in this repository can be downloaded and compiled using either 
 
 ## Building From The Command Line
 
+The project contains a ```build``` folder.
+
 ## Building Using Simplicity Studio
 
 To use the Silicon Labs Simplicity Studio IDE follow the instructions below.
