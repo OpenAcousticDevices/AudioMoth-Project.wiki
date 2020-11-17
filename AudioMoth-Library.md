@@ -77,6 +77,12 @@ AudioMoth applications are required to handle a number of interrupts. The simple
 extern void AudioMoth_handleSwitchInterrupt(void);
 ```
 
+Another is an interrupt that triggers whenever an external microphone is plugged or unplugged from the device.
+
+```C
+extern void AudioMoth_handleMicrophoneChangeInterrupt(void);
+```
+
 Depending on how the microphone is configured the AudioMoth application may need to handle interrupts on the completion of each microphone ADC conversion.
 
 ```C
@@ -300,7 +306,7 @@ The current state of the AudioMoth switch can be accessed using the function bel
 AM_switchPosition_t AudioMoth_getSwitchPosition();
 ```
 
-### Busy delay
+### Delay
 
 The function below uses a timer to give a precise time interval. The AudioMoth is in a low-power sleep mode while waiting for the required duration.
 
