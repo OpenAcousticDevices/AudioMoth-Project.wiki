@@ -163,10 +163,10 @@ void AudioMoth_disableExternalSRAM(void);
 
 ### Microphone samples
 
-The microphone of the AudioMoth is powered up and enabled using the function below. This function requires the gain (0 - 4) to be specified, the divider that is applied to the main clock to generate the ADC clock, the number of acquisition cycles over which the ADC collects data, and the hardware oversampling rate. 
+The microphone of the AudioMoth is powered up and enabled using the function below. This function requires the gain (0 - 4) to be specified, the divider that is applied to the main clock to generate the ADC clock, the number of acquisition cycles over which the ADC collects data, and the hardware oversampling rate. It returns a Boolean indicating whether or not an external microphone is being used.
 
 ```C
-void AudioMoth_enableMicrophone(uint32_t gain, uint32_t clockDivider, uint32_t acquisitionCycles, uint32_t oversampleRate);
+bool AudioMoth_enableMicrophone(uint32_t gain, uint32_t clockDivider, uint32_t acquisitionCycles, uint32_t oversampleRate);
 ```
 
 The latter three arguments, along with the main clock frequency, determines the maximum possible sampling rate of the device - `sampleRate = (2 + (acquisitionCycles + 12) * overSampleRate) / (frequency / clockDivider)`. A utility function calculates this within applications.
