@@ -26,6 +26,10 @@ You can remove the resulting binary file and the object files that were created 
 > make clean
 ```
 
+The ```Makefile``` tracks dependencies appropriately and will only the recompile files which themselves been changed, or whose dependencies have changed, since the ```audiomoth.bin``` binary file was created.
+
+You can use the 
+
 ## Building Using Simplicity Studio
 
 To use the Silicon Labs Simplicity Studio IDE follow the instructions below.
