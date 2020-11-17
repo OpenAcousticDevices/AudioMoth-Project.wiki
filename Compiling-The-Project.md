@@ -14,6 +14,18 @@ We typically use multiple versions of this toolchain and thus we link to the app
 TOOLPATH = ~/Desktop/gcc-arm-none-eabi-9-2020-q2-update/bin/
 ```
 
+You can then build the firmware by simply executing:
+
+```
+> make
+```
+
+You can remove the resulting binary file and the object files that were created using:
+
+```
+> make clean
+```
+
 ## Building Using Simplicity Studio
 
 To use the Silicon Labs Simplicity Studio IDE follow the instructions below.
