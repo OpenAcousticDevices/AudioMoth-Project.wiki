@@ -28,7 +28,8 @@ void AudioMoth_timezoneRequested(int8_t *timezoneHours, int8_t *timezoneMinutes)
 
 /* Required interrupt handlers */
 
-void AudioMoth_handleSwitchInterrupt(void) { }
+void AudioMoth_handleSwitchInterrupt() { }
+void AudioMoth_handleMicrophoneChangeInterrupt() { }
 void AudioMoth_handleMicrophoneInterrupt(int16_t sample) { }
 void AudioMoth_handleDirectMemoryAccessInterrupt(bool primaryChannel, int16_t **nextBuffer) { }
 
@@ -55,7 +56,7 @@ The `main` function then starts by initialing the AudioMoth device and checking 
 ```C
 /* Main function */
 
-int main(void) {
+int main() {
 
     /* Initialise device */
 
