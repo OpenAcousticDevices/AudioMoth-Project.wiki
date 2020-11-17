@@ -4,7 +4,11 @@ The full project in this repository can be downloaded and compiled using either 
 
 ## Building From The Command Line
 
-The project contains a ```build``` folder.
+The project contains a ```build``` folder with a make file and linker script to build the firmware from the command line in macOS, Linux or within the Windows Subsystem for Linux. 
+
+To use this approach first download the required GNU Arm Embedded Toolchain. Current and previous versions for all operating systems are available [here](https://developer.arm.com/tools-and-software/open-source-software/developer-tools/gnu-toolchain/gnu-rm/downloads), and even older versions are available [here](https://launchpad.net/gcc-arm-embedded/+series).
+
+We typically use multiple versions of this toolchain and will link to the appropriate version within the make file. This is more convenient than putting the executables on the execution path. The make file will use the ```arm-none-eabi-gcc``` program and you may already have this installed on your machine. However, you are unlikely to have the necessary ```newlib-nano``` library and linking will fail. Thus it is recommended to download the toolchain as above and 
 
 ## Building Using Simplicity Studio
 
