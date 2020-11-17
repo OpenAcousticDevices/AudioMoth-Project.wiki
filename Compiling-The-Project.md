@@ -1,6 +1,4 @@
-AudioMoth is a low-cost, full-spectrum acoustic logger, based on the Silicon Labs Gecko processor range. The AudioMoth library aims to reduce the complexity of developing novel applications for AudioMoth by separating low-level device control from the application code. 
-
-The full project in this repository can be downloaded and compiled using either the Silicon Labs Simplicity Studio IDE or simple command line tools.
+The example project in this repository can be downloaded and compiled using either the Silicon Labs Simplicity Studio IDE or simple command line tools.
 
 ## Building From The Command Line
 
