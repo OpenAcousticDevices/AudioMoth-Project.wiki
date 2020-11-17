@@ -65,3 +65,5 @@ Alternatively a new project can be created through the standard Simplicity Studi
 4. To work correctly with the bootloader, the start address of the code should be set to 0x4000 with the overall flash size reduced appropriately to 0x3C000 bytes.
 
  ![](https://raw.githubusercontent.com/wiki/OpenAcousticDevices/AudioMoth-Project/screen4.png)
+
+As above, you can use the [AudioMoth Flash App](https://github.com/OpenAcousticDevices/AudioMoth-Flash-App) to write any resulting firmware to an AudioMoth device.
