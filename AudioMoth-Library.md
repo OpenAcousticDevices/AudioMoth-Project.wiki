@@ -6,7 +6,6 @@ All applications should maintain a firmware version (e.g. 1.0.0) and a firmware 
  
 ```C
 #define AM_FIRMWARE_VERSION_LENGTH             3
-
 #define AM_FIRMWARE_DESCRIPTION_LENGTH         32
 ```
 
@@ -38,7 +37,7 @@ Each AudioMoth has a unique ID that is mapped to an 8-byte memory location and c
 #define AM_UNIQUE_ID_SIZE_IN_BYTES             8
 ```
 
-Two battery measurement enumerations are exposed to application. These constant enable the actual voltage in millivolts to be calculated from the enumeration.
+Two battery measurement enumerations are exposed to the application. These constants enable the actual voltage in millivolts to be calculated from the enumeration.
 
 ```C
 #define AM_BATTERY_STATE_OFFSET                3500
@@ -67,7 +66,7 @@ typedef enum {AM_EXT_BAT_LOW, AM_EXT_BAT_2V5, AM_EXT_BAT_2V6, AM_EXT_BAT_2V7, AM
 
 ### Timezone hander
 
-AudioMoth applications can provide a time zone to the ensure that the timestamps in the FAT file system are in the appropriate local time.
+AudioMoth applications can provide a time zone to ensure that the timestamps in the FAT file system are in the appropriate local time.
 
 ```C
 extern void AudioMoth_timezoneRequested(int8_t *timezoneHours, int8_t *timezoneMinutes);
@@ -217,9 +216,17 @@ uint32_t AudioMoth_retreiveFromBackupDomain(uint32_t register);
 void AudioMoth_storeInBackupDomain(uint32_t register, uint32_t value);
 ```
 
+### Flash User Data Page
+
+The EFM32WG processor includes a flash page for user data. This function allows applications to write to this page.
+
+```C
+bool AudioMoth_writeToFlashUserDataPage(uint8_t *data, uint32_t length);
+```
+
 ### Time
 
-AudioMoth has a real time counter that can be set and read through the methods below. The real-time counter continues to run when the device is in powered down. A flag indicates whether the time has been set since the last device reset. 
+AudioMoth has a real-time counter that can be set and read through the methods below. The real-time counter continues to run when the device is in powered down. A flag indicates whether the time has been set since the last device reset. 
 
 ```C
 bool AudioMoth_hasTimeBeenSet(void);
@@ -241,6 +248,17 @@ void AudioMoth_stopWatchdog(void);
 void AudioMoth_feedWatchdog(void);
 
 bool AudioMoth_hasWatchdogResetOccured(void);
+```
+
+### Real Time Clock
+
+In normal operation, the watchdog timer is automatically reset by operations such as microphone sample interrupts. When long-duration activities are required (such as waiting in deep sleep after a USB cable has been unplugged) it is necessary to generate additional interrupts and to check for time overflow immediately after the interrupt. These functions allow for this process.
+
+```C
+void AudioMoth_startRealTimeClock(uint32_t seconds);
+void AudioMoth_stopRealTimeClock(void);
+
+void AudioMoth_checkAndHandleTimeOverflow(void);
 ```
 
 ### Supply Voltage State Monitoring
