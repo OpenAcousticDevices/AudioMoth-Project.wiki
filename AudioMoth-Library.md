@@ -14,7 +14,6 @@ AudioMoth incorporates a 256KB external SRAM chip, connected to the Wonder Gecko
 
 ```C
 #define AM_EXTERNAL_SRAM_START_ADDRESS         0x80000000
-
 #define AM_EXTERNAL_SRAM_SIZE_IN_BYTES         (256 * 1024)
 ```
 
@@ -22,15 +21,20 @@ The back-up domain of the Wonder Gecko supports 512 bytes of SRAM which are pers
 
 ```C
 #define AM_BACKUP_DOMAIN_START_ADDRESS         0x40081120
-
+#define AM_BACKUP_DOMAIN_SIZE_IN_REGISTERS     120
 #define AM_BACKUP_DOMAIN_SIZE_IN_BYTES         480
 ```
 
-Each AudioMoth has a unique ID which is mapped to an 8-byte memory location and can be used by applications to uniquely identify devices.
+The AudioMoth flash has a spare user page that can be used for persistent data storage.
+
+```C
+#define AM_FLASH_USER_DATA_ADDRESS             0xFE00000
+#define AM_FLASH_USER_SIZE_IN_BYTES            2024
+```
+Each AudioMoth has a unique ID that is mapped to an 8-byte memory location and can be used by applications to uniquely identify devices.
 
 ```C
 #define AM_UNIQUE_ID_START_ADDRESS             0xFE081F0
-
 #define AM_UNIQUE_ID_SIZE_IN_BYTES             8
 ```
 
@@ -38,9 +42,7 @@ Two battery measurement enumerations are exposed to application. These constant 
 
 ```C
 #define AM_BATTERY_STATE_OFFSET                3500
-
 #define AM_EXT_BAT_STATE_OFFSET                2400
-
 #define AM_BATTERY_STATE_INCREMENT             100
 ```
 
@@ -49,6 +51,8 @@ Two battery measurement enumerations are exposed to application. These constant 
 The AudioMoth library defines a number of enumerations that are used by subsequent functions to query the state of the device and to set the clock source.
 
 ```C
+typedef enum {AM_HF_CLK_DIV1, AM_HF_CLK_DIV2, AM_HF_CLK_DIV4} AM_highFrequencyClockDivider_t;
+
 typedef enum {AM_SWITCH_CUSTOM, AM_SWITCH_DEFAULT, AM_SWITCH_USB, AM_SWITCH_NONE} AM_switchPosition_t;
 
 typedef enum {AM_HFRCO_1MHZ, AM_HFRCO_7MHZ, AM_HFRCO_11MHZ, AM_HFRCO_14MHZ, AM_HFRCO_21MHZ, AM_HFRCO_28MHZ, AM_HFXO} AM_clockFrequency_t;
@@ -89,7 +93,7 @@ Depending on how the microphone is configured the AudioMoth application may need
 extern void AudioMoth_handleMicrophoneInterrupt(int16_t sample);
 ```
 
-Alternatively AudioMoth can be configured to transfer microphone samples directly to memory under direct memory access (DMA). An interrupt is triggered each time either the primary or secondary buffer is filled. The default operation mode is a ping-pong buffer, in which case the interrupt does not have to set `nextBuffer`. However, if other buffer configurations are required, `nextBuffer` should be set to the start address of the next buffer to fill.
+Alternatively, AudioMoth can be configured to transfer microphone samples directly to memory under direct memory access (DMA). An interrupt is triggered each time either the primary or secondary buffer is filled. The default operation mode is a ping-pong buffer, in which case the interrupt does not have to set `nextBuffer`. However, if other buffer configurations are required, `nextBuffer` should be set to the start address of the next buffer to fill.
 
 ```C
 extern void AudioMoth_handleDirectMemoryAccessInterrupt(bool isPrimaryBuffer, int16_t **nextBuffer);
@@ -145,13 +149,7 @@ void AudioMoth_selectHFRCO(void);
 void AudioMoth_disableHFRCO(void);
 ```
 
-The internal RC oscillator can be tuned over a small range (typically +/- 5%) and can be calibrated against the external 48MHz crystal. This can be performed automatically using the function below. 
-
-```C
-void AudioMoth_calibrateHFRCO(uint32_t frequency);
-```
-
-Calibration of the internal RC oscillator is most often required to achieve specific microphone sample rates. The frequency of any particular frequency band can be retrieved using the `AudioMoth_getClockFrequency` function.
+The frequency of any particular HFRC frequency band can be retrieved using the `AudioMoth_getClockFrequency` function.
 
 ```C
 uint32_t AudioMoth_getClockFrequency(AM_clockFrequency_t frequency);
@@ -316,12 +314,17 @@ void AudioMoth_delay(uint32_t milliseconds);
 
 ### Sleep and Power Down
 
-To ensure minimum power consumption it is common to sleep the AudioMoth device whilst waiting for microphone samples to be available. This is achieved through a single function.
+To ensure minimum power consumption it is common to sleep the AudioMoth device whilst waiting for microphone samples to be available. This is achieved through a single function that puts the device into EM1.
 
 ```C
 void AudioMoth_sleep();
 ```
 
+A deeper sleep state is available (EM2) through another call.
+
+```C
+void AudioMoth_deepSleep();
+```
 The device may also be powered down. This is permanent and requires the cycling of the power (removing and refitting batteries) to wake again.
 
 ```C
@@ -374,7 +377,7 @@ It is also possible to move to any point within the file.
 bool AudioMoth_seekInFile(uint32_t position);
 ```
 
-Files are written to using the function below.
+Files are written using the function below.
 
 ```C
 bool AudioMoth_writeToFile(void *bytes, uint16_t bytesToWrite);
