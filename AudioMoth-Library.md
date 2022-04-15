@@ -432,7 +432,7 @@ It is also possible to flush the file buffer, and to update the file size in the
 bool AudioMoth_syncFile(void);
 ```
 
-The library also allows directory to be created and files placed in those directory using '/' as the file path separator.
+The library also allows the existence of directories to be tested, new directories to be created and files placed in those directory using '/' as the file path separator.
 
 ```C
 bool AudioMoth_doesDirectoryExist(char *folderName);
