@@ -30,4 +30,4 @@ The default AudioMoth application uses the following settings:
 
 All sample rates then use a baseline sampling rate of 250 or 384kHz, with software oversampling used to generate the slower rates. 
 
-The difference sampling rates generate samples of different precision. The raw samples are always 12-bit values. Each halving of the sample rate adds another bit of precision up to the maximum of 16 bits supported by the WAV file format used.
+The different sampling rates generate samples of different precision. The raw samples are always 12-bit values. Each halving of the sample rate adds another bit of precision up to the maximum of 16 bits supported by the WAV file format used. The overall amplitude is always normalised to cover the full 16 bits of the WAV file format.
