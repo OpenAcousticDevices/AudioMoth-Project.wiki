@@ -130,7 +130,7 @@ The USB host may query is automatic switching to the bootloader is supported.
     Response  | 9 | b |
               +---+---+
 
-The response is a single byte with value between 0 or 1 if the option is supported.
+The response is a single byte with value either 0 or 1 if the option is supported.
 
 ### Switch to Bootloader
 
@@ -144,4 +144,4 @@ The USB host may request that the AudioMoth switch to bootloader mode.
     Response  | A | b |
               +---+---+
 
-The response is a single byte with value between 0 or 1 if the request is actioned.
+The response is a single byte with value either 0 or 1 if the request is actioned.
