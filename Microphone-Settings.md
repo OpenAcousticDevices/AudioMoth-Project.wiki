@@ -1,12 +1,14 @@
 The microphone of the AudioMoth is powered up and enabled using the function below.
 
 ```C
-void AudioMoth_enableMicrophone(uint32_t gain, uint32_t clockDivider, uint32_t acquisitionCycles, uint32_t oversampleRate);
+void AudioMoth_enableMicrophone(AM_gainRange_t gainRain, AM_gainSetting_t gain, uint32_t clockDivider, uint32_t acquisitionCycles, uint32_t oversampleRate);
 ```
 
 Understanding how to set these arguments requires some knowledge of the hardware configuration of the AudioMoth device.
 
-> **Gain**: This is the most straightforward. The analogue microphone signal is passed through a 2-stage amplifier whose gain can be controlled via software. The gain setting should be between 0 and 4 inclusive, with the default value being 2.
+> **Gain Range**: This is the most straightforward. The analogue microphone signal is passed through a 2-stage amplifier whose gain can be controlled via software. The gain range can be AM_LOW_GAIN_RANGE or AM_NORMAL_GAIN_RANGE.
+
+> **Gain**: The actual gain of the 2-stage amplifier AM_GAIN_LOW, AM_GAIN_LOW_MEDIUM, AM_GAIN_MEDIUM, AM_GAIN_MEDIUM_HIGH, or AM_GAIN_HIGH, with the default value being AM_GAIN_MEDIUM.
 
 > **Clock Divider**: The ADC clock is derived from the main system clock (either the external 48MHz crystal oscillator or any of the internal RC oscillator bands) divided by a constant factor (from 1 to 128). The ADC clock determines the rate at which ADC conversion takes place and the maximum ADC clock speed is 14MHz.
 
