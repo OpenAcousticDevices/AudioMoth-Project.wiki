@@ -124,7 +124,7 @@ The first thing that AudioMoth applications should do is call `AudioMoth_initial
 void AudioMoth_initialise(void);
 ```
 
-To reduce energy consumption, it is common for AudioMoth applications to use the real time clock to enter a power-down state between activities. Applications can use 'AudioMoth_isInitialPowerUp' to determine whether the device has just powered up from one of these power-down periods, or from an external reset (due to initially fitting batteries or a watchdog reset).
+To reduce energy consumption, it is common for AudioMoth applications to use the real time clock to enter a power-down state between activities. Applications can use `AudioMoth_isInitialPowerUp` to determine whether the device has just powered up from one of these power-down periods, or from an external reset (due to initially fitting batteries or a watchdog reset).
 
 ```C
 bool AudioMoth_isInitialPowerUp(void);
