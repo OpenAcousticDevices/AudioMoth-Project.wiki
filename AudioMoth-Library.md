@@ -426,6 +426,12 @@ Existing closed files can also be renamed.
 bool AudioMoth_renameFile(char *originalFilename, char *newFilename);
 ```
 
+It is also possible to flush the file buffer, and to update the file size in the file allocation table, whilst leaving the file open for further writes. See [here](http://elm-chan.org/fsw/ff/doc/sync.html) for more details of this functionality.
+
+```C
+bool AudioMoth_syncFile(void);
+```
+
 The library also allows directory to be created and files placed in those directory using '/' as the file path separator.
 
 ```C
