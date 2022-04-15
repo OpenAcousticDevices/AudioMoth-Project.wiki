@@ -47,7 +47,7 @@ Two battery measurement enumerations are exposed to the application. These const
 
 ### Enumerations
 
-The AudioMoth library defines a number of enumerations that are used by subsequent functions to query the state of the device and to set the clock source.
+The AudioMoth library defines a number of enumerations that are used by subsequent functions to query and set the state of the device.
 
 ```C
 typedef enum {AM_LOW_GAIN_RANGE, AM_NORMAL_GAIN_RANGE} AM_gainRange_t;
