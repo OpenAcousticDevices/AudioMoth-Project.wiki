@@ -254,7 +254,9 @@ In normal operation, the watchdog timer is automatically reset by operations suc
 
 ```C
 void AudioMoth_startRealTimeClock(uint32_t seconds);
+
 void AudioMoth_startRealTimeClockMilliseconds(uint32_t milliseconds);
+
 void AudioMoth_stopRealTimeClock(void);
 
 void AudioMoth_checkAndHandleTimeOverflow(void);
