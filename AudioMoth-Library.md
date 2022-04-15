@@ -50,6 +50,10 @@ Two battery measurement enumerations are exposed to the application. These const
 The AudioMoth library defines a number of enumerations that are used by subsequent functions to query the state of the device and to set the clock source.
 
 ```C
+typedef enum {AM_LOW_GAIN_RANGE, AM_NORMAL_GAIN_RANGE} AM_gainRange_t;
+
+typedef enum {AM_SD_CARD_NORMAL_SPEED, AM_SD_CARD_HIGH_SPEED} AM_sdCardSpeed_t;
+
 typedef enum {AM_HF_CLK_DIV1, AM_HF_CLK_DIV2, AM_HF_CLK_DIV4} AM_highFrequencyClockDivider_t;
 
 typedef enum {AM_SWITCH_CUSTOM, AM_SWITCH_DEFAULT, AM_SWITCH_USB, AM_SWITCH_NONE} AM_switchPosition_t;
@@ -166,16 +170,10 @@ void AudioMoth_disableExternalSRAM(void);
 
 ### Microphone samples
 
-The microphone of the AudioMoth is powered up and enabled using the function below. This function requires the gain (0 - 4) to be specified, the divider that is applied to the main clock to generate the ADC clock, the number of acquisition cycles over which the ADC collects data, and the hardware oversampling rate. It returns a Boolean indicating whether or not an external microphone is being used.
+The microphone of the AudioMoth is powered up and enabled using the function below. This function requires the gain range and gain setting to be specified, the divider that is applied to the main clock to generate the ADC clock, the number of acquisition cycles over which the ADC collects data, and the hardware oversampling rate. It returns a Boolean indicating whether or not an external microphone is being used.
 
 ```C
-bool AudioMoth_enableMicrophone(uint32_t gain, uint32_t clockDivider, uint32_t acquisitionCycles, uint32_t oversampleRate);
-```
-
-The latter three arguments, along with the main clock frequency, determines the maximum possible sampling rate of the device - `sampleRate = (2 + (acquisitionCycles + 12) * overSampleRate) / (frequency / clockDivider)`. A utility function calculates this within applications.
-
-```C
-uint32_t AudioMoth_calculateSampleRate(uint32_t frequency, uint32_t clockDivider, uint32_t acquisitionCycles, uint32_t oversampleRate);
+bool AudioMoth_enableMicrophone(AM_gainRange_t gainRain, uint32_t gain, uint32_t clockDivider, uint32_t acquisitionCycles, uint32_t oversampleRate);
 ```
 
 The transfer of microphone samples can then be configured to use either direct interrupts on the completion of each ADC conversion, or using direct memory transfer to transfer a number of samples into memory. The latter uses ping-pong buffering by default and is initialised with pointers to the primary and secondary buffers, and the number of samples in each transfer (maximum 1024).
@@ -252,10 +250,11 @@ bool AudioMoth_hasWatchdogResetOccured(void);
 
 ### Real Time Clock
 
-In normal operation, the watchdog timer is automatically reset by operations such as microphone sample interrupts. When long-duration activities are required (such as waiting in deep sleep after a USB cable has been unplugged) it is necessary to generate additional interrupts and to check for time overflow immediately after the interrupt. These functions allow for this process.
+In normal operation, the watchdog timer is automatically reset by operations such as microphone sample interrupts. When long-duration activities are required (such as waiting in deep sleep after a USB cable has been unplugged) it is necessary to generate additional interrupts that automatically feed the watchdog timer, and to check for time overflow immediately after the interrupt. These functions allow for this process. The range of these arguments are 1 to 60 seconds, and 1 to 1000 milliseconds.
 
 ```C
 void AudioMoth_startRealTimeClock(uint32_t seconds);
+void AudioMoth_startRealTimeClockMilliseconds(uint32_t milliseconds);
 void AudioMoth_stopRealTimeClock(void);
 
 void AudioMoth_checkAndHandleTimeOverflow(void);
@@ -371,12 +370,18 @@ void AudioMoth_setGreenLED(bool state);
 
 ### File System
 
-AudioMoth supports writing of any file type to the microSD card. The file system in enabled and disabled (including powering up and powering down the microSD card) with the two functions below.
+AudioMoth supports writing of any file type to the microSD card. The file system in enabled and disabled (including powering up and powering down the microSD card) with the two functions below. The enable function takes an argument indicating the SD card speed. The normal speed uses a 12 MHz SPI clock rate, and the high speed option doubles this to 24 MHz. The standard firmware uses high speed for samples rates of 250 and 384 kHz, and normal speed otherwise.
 
 ```C
-bool AudioMoth_enableFileSystem();
+bool AudioMoth_enableFileSystem(AM_sdCardSpeed_t speed);
 
 void AudioMoth_disableFileSystem();
+```
+
+The library allows the existance of a file to be checked.
+
+```C
+bool AudioMoth_doesFileExist(char *filename);
 ```
 
 The library allows a new file to be opened (overwriting an existing file or to read) and an existing file to be appended.
@@ -417,6 +422,14 @@ Existing closed files can also be renamed.
 
 ```C
 bool AudioMoth_renameFile(char *originalFilename, char *newFilename);
+```
+
+The library also allows directory to be created and files placed in those directory using '/' as the file path separator.
+
+```C
+bool AudioMoth_doesDirectoryExist(char *folderName);
+
+bool AudioMoth_makeDirectory(char *folderName);
 ```
 
 ### Debugging System
