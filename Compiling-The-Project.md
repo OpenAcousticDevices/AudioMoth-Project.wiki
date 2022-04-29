@@ -6,7 +6,7 @@ The project contains a ```build``` folder with a ```Makefile``` and linker scrip
 
 To use this approach first download the required GNU Arm Embedded Toolchain. Current and previous versions for all operating systems are available [here](https://developer.arm.com/tools-and-software/open-source-software/developer-tools/gnu-toolchain/gnu-rm/downloads), and even older versions are available [here](https://launchpad.net/gcc-arm-embedded/+series).
 
-We typically use multiple versions of this toolchain and thus we link to the appropriate version within the ```Makefile``` rather than adding its executables to ```PATH```. To do so, save the extracted toolchain somewhere convenient, and then change line 9 of the ```Makefile``` to point to ```bin``` directory within it.
+We typically use multiple versions of this toolchain and thus we link to the appropriate version within the ```Makefile``` rather than adding its executables to ```PATH```. To do so, save the extracted toolchain somewhere convenient, and then update the ```Makefile``` to determine the location and version.
 
 ```
 # Set the toolpath parameter to the location of the GNU Arm Embedded Toolchain
