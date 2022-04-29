@@ -9,7 +9,15 @@ To use this approach first download the required GNU Arm Embedded Toolchain. Cur
 We typically use multiple versions of this toolchain and thus we link to the appropriate version within the ```Makefile``` rather than adding its executables to ```PATH```. To do so, save the extracted toolchain somewhere convenient, and then change line 9 of the ```Makefile``` to point to ```bin``` directory within it. For example, if the toolchain on the desktop:
 
 ```
-TOOLPATH = ~/Desktop/gcc-arm-none-eabi-9-2020-q2-update/bin/
+# Set the toolpath parameter to the location of the GNU Arm Embedded Toolchain
+
+TOOLCHAIN_PATH = /Library/Toolchains/
+
+TOOLCHAIN_VERSION = gcc-arm-none-eabi-10.3-2021.10
+
+# Determine the path to the toolchain binary
+
+TOOLPATH = $(TOOLCHAIN_PATH)/$(TOOLCHAIN_VERSION)/bin/
 ```
 
 Note that the trailing ```/``` is necessary. You can then build the firmware by simply executing:
