@@ -20,7 +20,7 @@ TOOLCHAIN_VERSION = gcc-arm-none-eabi-10.3-2021.10
 TOOLPATH = $(TOOLCHAIN_PATH)/$(TOOLCHAIN_VERSION)/bin/
 ```
 
-Note that the trailing ```/``` is necessary. You can then build the firmware by simply executing:
+We currently build standard AudioMoth releases using version ```gcc-arm-none-eabi-10.3-2021.10```.
 
 ```
 > make
