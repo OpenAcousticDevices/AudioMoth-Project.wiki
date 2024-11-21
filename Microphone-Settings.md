@@ -1,7 +1,7 @@
 The microphone of the AudioMoth is powered up and enabled using the function below.
 
 ```C
-void AudioMoth_enableMicrophone(AM_gainRange_t gainRain, AM_gainSetting_t gain, uint32_t clockDivider, uint32_t acquisitionCycles, uint32_t oversampleRate);
+void AudioMoth_enableMicrophone(AM_gainRange_t gainRange, AM_gainSetting_t gain, uint32_t clockDivider, uint32_t acquisitionCycles, uint32_t oversampleRate);
 ```
 
 Understanding how to set these arguments requires some knowledge of the hardware configuration of the AudioMoth device.
