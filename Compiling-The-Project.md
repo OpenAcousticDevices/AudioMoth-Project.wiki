@@ -26,7 +26,7 @@ We currently build all standard AudioMoth releases using version ```gcc-arm-none
 > make
 ```
 
-If running on macOS, the first time you run this command you will be issued with a sequence of security warnings as each of the sub-programs (the actually compiler and the linker) are executed. Each time, you will need to allow the program in the 'Security and Privacy' controls within the System Preferences, and then re-run the command. You only need to do this once the first time you execute the command.
+If running on macOS, the first time you run this command you will be issued with a sequence of security warnings as each of the sub-programs (the actual compiler and the linker) are executed. Each time, you will need to allow the program in the 'Security and Privacy' controls within the System Preferences, and then re-run the command. You only need to do this once the first time you execute the command.
 
 You can remove the resulting binary file and the object files that were created using:
 
